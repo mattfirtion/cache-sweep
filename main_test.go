@@ -8,6 +8,13 @@ import (
 	"testing"
 )
 
+func Example_version() {
+	if err := run([]string{"--version"}); err != nil {
+		panic(err)
+	}
+	// Output: cache-sweep dev (commit: none, built: unknown)
+}
+
 func TestHumanSize(t *testing.T) {
 	cases := []struct {
 		bytes int64
