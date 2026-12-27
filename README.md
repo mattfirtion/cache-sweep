@@ -19,7 +19,11 @@ go build -o cache-sweep .
 
 ```sh
 cache-sweep [directory]
+cache-sweep --version
 ```
+
+Use `--version` to print the version, commit, and build date without scanning.
+Local builds without release flags show `dev`, `none`, and `unknown`.
 
 If no directory is given, cache-sweep scans the current directory. It walks
 the tree looking for `node_modules` directories and Python virtualenvs,

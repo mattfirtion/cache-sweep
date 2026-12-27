@@ -14,22 +14,33 @@ import (
 	"strings"
 )
 
+// GoReleaser sets these at link time. Keep local builds identifiable too.
+var (
+	version = "dev"
+	commit  = "none"
+	date    = "unknown"
+)
+
 type match struct {
 	path  string
 	bytes int64
 }
 
 func main() {
-	if err := run(); err != nil {
+	if err := run(os.Args[1:]); err != nil {
 		fmt.Fprintln(os.Stderr, "cache-sweep:", err)
 		os.Exit(1)
 	}
 }
 
-func run() error {
+func run(args []string) error {
 	start := "."
-	if len(os.Args) > 1 {
-		start = os.Args[1]
+	if len(args) > 0 {
+		if args[0] == "--version" {
+			_, err := fmt.Printf("cache-sweep %s (commit: %s, built: %s)\n", version, commit, date)
+			return err
+		}
+		start = args[0]
 	}
 
 	root, err := filepath.Abs(start)
